@@ -451,7 +451,7 @@ __extern_C key_t ftok(const char *, int);
 #include <io.h>
 #include <tlhelp32.h>
 
-#if defined(__CODEGEARC__) && IS_WINDOWS && !defined(YieldProcessor)
+#if defined(__CODEGEARC__) && defined(_WIN32) && !defined(YieldProcessor)
 /* Embarcadero intrin.h does not define YieldProcessor; provide it via inline asm */
 #define YieldProcessor() __asm__ __volatile__("pause")
 #endif /* __CODEGEARC__ */
@@ -2448,7 +2448,7 @@ typedef union {
   volatile uint32_t weak;
 #ifdef MDBX_HAVE_C11ATOMICS
 #if defined(__CODEGEARC__) && defined(__clang__)
-  volatile atomic_uint32_t c11a;
+  volatile atomic_uint_least32_t c11a;
 #else
   volatile _Atomic uint32_t c11a;
 #endif
@@ -2459,7 +2459,7 @@ typedef union {
   volatile uint64_t weak;
 #if defined(MDBX_HAVE_C11ATOMICS) && (MDBX_64BIT_CAS || MDBX_64BIT_ATOMIC)
 #if defined(__CODEGEARC__) && defined(__clang__)
-  volatile atomic_uint64_t c11a;
+  volatile atomic_uint_least64_t c11a;
 #else
   volatile _Atomic uint64_t c11a;
 #endif

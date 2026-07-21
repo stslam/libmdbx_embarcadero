@@ -167,6 +167,12 @@ as a duplicates or as like a multiple values corresponds to keys.
 #if defined(_WIN32) || defined(_WIN64)
 #include <windows.h>
 #include <winnt.h>
+#if defined(__CODEGEARC__) && defined(__cplusplus) && defined(DEFINE_ENUM_FLAG_OPERATORS)
+/* Embarcadero: Windows SDK defines DEFINE_ENUM_FLAG_OPERATORS without proper constexpr.
+ * Reset it so mdbx.h can install its own constexpr-correct version. */
+#undef DEFINE_ENUM_FLAG_OPERATORS
+#undef CONSTEXPR_ENUM_FLAGS_OPERATIONS
+#endif /* __CODEGEARC__ */
 #ifndef __mode_t_defined
 typedef unsigned short mdbx_mode_t;
 #else
